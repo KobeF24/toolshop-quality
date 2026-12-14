@@ -1,4 +1,5 @@
 import { test as base, expect } from '@playwright/test';
+import { randomUUID } from 'node:crypto';
 
 export const API_URL = process.env.API_URL ?? 'http://localhost:8091';
 export type WorkerAccount = { email: string; password: string; token: string };
@@ -10,7 +11,7 @@ export const test = base.extend<{}, { workerAccount: WorkerAccount }>({
       const api = await playwright.request.newContext({ baseURL: API_URL });
 
       // 1. Unique account per worker (and per run)
-      const email = `worker${workerInfo.parallelIndex}-${Date.now()}@test.local`;
+      const email = `worker${workerInfo.parallelIndex}-${randomUUID()}@test.local`;
       const password = 'Str0ng!Pass#2026';
 
       // 2. Create the account
