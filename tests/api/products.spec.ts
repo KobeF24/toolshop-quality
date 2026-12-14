@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
+import { API_URL } from '../../fixtures/api.fixtures';
 
-test.use({ baseURL: 'http://localhost:8091' });
+test.use({ baseURL: API_URL });
 
 test('search products by keyword returns matching products', async ({ request }) => {
   const response = await request.get('/products/search', {
