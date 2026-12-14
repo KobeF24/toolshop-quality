@@ -4,9 +4,12 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "lint": "eslint .",
-    "format": "prettier --write ."
-  },
+  "test": "playwright test",
+  "test:smoke": "playwright test --grep @smoke --project=chromium",
+  "test:p1": "playwright test --grep @p1",
+  "lint": "eslint .",
+  "format": "prettier --write ."
+},
   "keywords": [],
   "author": "",
   "license": "ISC",
