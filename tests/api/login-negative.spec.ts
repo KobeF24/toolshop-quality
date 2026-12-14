@@ -22,7 +22,7 @@ const cases = [
 ];
 
 for (const c of cases) {
-  test(`should reject login: ${c.name}`, async ({ request }) => {
+  test(`should reject login: ${c.name}`, { tag: '@p1' }, async ({ request }) => {
     const res = await request.post('/users/login', {
       data: { email: c.email(), password: c.password },
     });
